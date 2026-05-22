@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rag-vs-long-context-benchmark:latest
+    container_name: rag_vs_long_context_container
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+    environment:
+      - MOCK=False
+      - HF_HUB_DISABLE_SYMLINKS_WARNING=1
